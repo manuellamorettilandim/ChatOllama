@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antigravity Chat - Interface Ollama</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Highlight.js for Code Highlight -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/github-dark.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                    <span>Antigravity AI</span>
+                </div>
+                <button class="close-sidebar-btn" id="close-sidebar-btn" title="Fechar Menu">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <button class="new-chat-btn" id="new-chat-btn">
+                <i class="fa-solid fa-plus"></i>
+                <span>Novo Chat</span>
+            </button>
+            
+            <div class="history-section">
+                <h3>Histórico de Conversas</h3>
+                <div class="chat-list" id="chat-list">
+                    <!-- Chats will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="footer-btn" id="settings-trigger-btn">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Configurações</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-area">
+            <header class="chat-header">
+                <div class="header-left">
+                    <button class="menu-btn" id="menu-btn" title="Abrir Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <div class="chat-title-info">
+                        <h2 id="current-chat-title">Nova Conversa</h2>
+                        <div class="model-badge">
+                            <i class="fa-solid fa-microchip"></i>
+                            <span id="current-model-badge">qwen2.5:0.5b</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="header-right">
+                    <button class="header-action-btn" id="clear-chat-btn" title="Limpar Conversa Atual">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Chat Messages Container -->
+            <div class="messages-container" id="messages-container">
+                <!-- Welcome View -->
+                <div class="welcome-container" id="welcome-container">
+                    <div class="welcome-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h1>Como posso ajudar você hoje?</h1>
+                    <p>Esta interface está conectada ao seu Ollama local. Digite uma pergunta abaixo para começar.</p>
+                    
+                    <div class="suggestions-grid">
+                        <div class="suggestion-card" data-prompt="Escreva um código em Python para ordenar uma lista de números.">
+                            <i class="fa-solid fa-code suggestion-icon"></i>
+                            <h4>Gerar Código</h4>
+                            <p>"Escreva um código em Python para ordenar..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Explique o conceito de computação quântica de forma simples.">
+                            <i class="fa-solid fa-lightbulb suggestion-icon"></i>
+                            <h4>Explicar Conceitos</h4>
+                            <p>"Explique o conceito de computação quântica..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Crie um roteiro de viagem de 3 dias para o Rio de Janeiro.">
+                            <i class="fa-solid fa-compass suggestion-icon"></i>
+                            <h4>Planejar Roteiros</h4>
+                            <p>"Crie um roteiro de viagem de 3 dias para..."</p>
+                        </div>
+                        <div class="suggestion-card" data-prompt="Me dê 5 ideias criativas de projetos para aprender desenvolvimento web.">
+                            <i class="fa-solid fa-pen-nib suggestion-icon"></i>
+                            <h4>Ideias Criativas</h4>
+                            <p>"Me dê 5 ideias criativas de projetos..."</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Messages will be dynamically rendered here -->
+            </div>
+
+            <!-- Chat Input Bar -->
+            <footer class="chat-input-bar">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="chat-input" 
+                        placeholder="Pergunte qualquer coisa ao assistente..." 
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="send-btn" title="Enviar Mensagem" disabled>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="status-footer">
+                    <div class="status-indicator connected" id="status-indicator">
+                        <span class="status-dot"></span>
+                        <span id="status-text">Ollama Conectado</span>
+                    </div>
+                    <div class="footer-note">Interface Antigravity AI • Desenvolvido com HTML, CSS e JS</div>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-sliders"></i> Painel de Configurações</h2>
+                <button class="close-modal-btn" id="close-modal-btn">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="model-select">Modelo do Ollama</label>
+                    <div class="input-with-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                        <input type="text" id="model-select" value="qwen2.5:0.5b" placeholder="Ex: llama3, qwen2.5:0.5b, mistral">
+                    </div>
+                    <span class="help-text">Insira o nome exato do modelo baixado no seu Ollama (ex: <code>ollama run qwen2.5:0.5b</code>).</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="system-prompt">Instruções do Sistema (System Prompt)</label>
+                    <textarea id="system-prompt" rows="4" placeholder="Você é um assistente prestativo, inteligente e criativo..."></textarea>
+                    <span class="help-text">Define a personalidade e comportamento inicial da inteligência artificial.</span>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancel-settings-btn">Cancelar</button>
+                <button class="btn btn-primary" id="save-settings-btn">Salvar Configurações</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts from CDNs -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

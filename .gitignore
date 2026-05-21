@@ -1,0 +1,10 @@
+venv/
+venv.zip
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.DS_Store
+.idea/
+.vscode/
